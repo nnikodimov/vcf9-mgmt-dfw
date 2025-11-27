@@ -46,29 +46,11 @@ resource "nsxt_policy_security_policy" "vcf_infrastructure" {
   }
 
   rule {
-    display_name       = "VCF01 Mail Server Traffic"
-    source_groups      = [nsxt_policy_group.vcf_f.path]
-    destination_groups = [nsxt_policy_group.smtp_svc.path]
-    services           = [data.nsxt_policy_service.smtp.path,data.nsxt_policy_service.smtp_tls.path]
-    action             = "ALLOW"
-    logged             = false
-  }
-
-  rule {
-    display_name       = "VCF01 Backup Traffic"
-    source_groups      = [nsxt_policy_group.vcf_f.path]
-    destination_groups = [nsxt_policy_group.backup_svc.path]
-    services           = [data.nsxt_policy_service.ssh.path,data.nsxt_policy_service.ftp.path,data.nsxt_policy_service.icmp_all.path]
-    action             = "ALLOW"
-    logged             = false
-  }
-
-  rule {
-    display_name       = "Broadcom Depot Traffic"
-    source_groups      = [nsxt_policy_group.vcf_f.path]
-    services           = [data.nsxt_policy_service.https.path]
-    profiles           = [nsxt_policy_context_profile.internet_fqdns.path]
-    action             = "ALLOW"
-    logged             = false
+    display_name       = "VCF Fleet Management Lock Down"
+    scope              = [nsxt_policy_group.vcf_f.path]
+    services           = [data.nsxt_policy_service.dns_udp.path,data.nsxt_policy_service.dns_tcp.path,data.nsxt_policy_service.ntp.path,data.nsxt_policy_service.dhcp_server.path]
+    action             = "DROP"
+    logged             = true
+    log_label          = "infra"
   }
 }

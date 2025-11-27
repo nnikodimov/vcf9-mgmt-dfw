@@ -14,6 +14,18 @@ data "nsxt_policy_vm" "vm10" {
 #  display_name = var.m01_nsx_manager_c
 #}
 
+data "nsxt_policy_vm" "vm13" {
+  display_name = var.m01_avi_controller_a
+}
+
+#data "nsxt_policy_vm" "vm14" {
+#  display_name = var.m01_avi_controller_b
+#}
+#
+#data "nsxt_policy_vm" "vm15" {
+#  display_name = var.m01_avi_controller_c
+#}
+
 resource "nsxt_policy_vm_tags" "vm9_tags" {
   instance_id = data.nsxt_policy_vm.vm9.id
 
@@ -47,6 +59,33 @@ resource "nsxt_policy_vm_tags" "vm10_tags" {
 #  tag {
 #    scope = "m01"
 #    tag   = "nsx01"
+#  }
+#}
+
+resource "nsxt_policy_vm_tags" "vm13_tags" {
+  instance_id = data.nsxt_policy_vm.vm13.id
+
+  tag {
+    scope = "m01"
+    tag   = "avi01"
+  }
+}
+
+#resource "nsxt_policy_vm_tags" "vm14_tags" {
+#  instance_id = data.nsxt_policy_vm.vm14.id
+#
+#  tag {
+#    scope = "m01"
+#    tag   = "avi01"
+#  }
+#}
+#
+#resource "nsxt_policy_vm_tags" "vm15_tags" {
+#  instance_id = data.nsxt_policy_vm.vm15.id
+#
+#  tag {
+#    scope = "m01"
+#    tag   = "avi01"
 #  }
 #}
 
@@ -86,6 +125,19 @@ resource "nsxt_policy_group" "m01_nsx" {
   }
 }
 
+resource "nsxt_policy_group" "m01_avi" {
+  nsx_id       = "M01_AVI"
+  display_name = "M01_AVI"
+  criteria {
+    condition {
+      member_type = "VirtualMachine"
+      key         = "Tag"
+      operator    = "EQUALS"
+      value       = "m01|avi01"
+    }
+  }
+}
+
 resource "nsxt_policy_group" "m01_edges" {
   nsx_id       = "M01_EDGES"
   display_name = "M01_EDGES"
@@ -112,7 +164,7 @@ resource "nsxt_policy_group" "m01_hosts" {
 
 #Management workload domain SSP
 
-data "nsxt_policy_vm" "vm13" {
+data "nsxt_policy_vm" "vm16" {
   display_name = var.m01_sspi_vm
 }
 
@@ -120,12 +172,12 @@ data "nsxt_policy_segment" "m01_ssp_dvpg" {
   display_name = var.m01_ssp_dvpg
 }
 
-resource "nsxt_policy_vm_tags" "vm13_tags" {
-  instance_id = data.nsxt_policy_vm.vm13.id
+resource "nsxt_policy_vm_tags" "vm16_tags" {
+  instance_id = data.nsxt_policy_vm.vm16.id
 
   tag {
     scope = "m01"
-    tag   = "sspi01"
+    tag   = "sspi"
   }
 }
 

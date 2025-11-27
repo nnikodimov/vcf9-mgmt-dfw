@@ -12,7 +12,7 @@ resource "nsxt_policy_security_policy" "m01_ssp_policy" {
     source_groups      = [nsxt_policy_group.m01_sspi.path,nsxt_policy_group.m01_ssp.path]
     destination_groups = [nsxt_policy_group.m01_vc.path]
     services           = [data.nsxt_policy_service.https.path]
-    scope              = [nsxt_policy_group.m01_vc.path,nsxt_policy_group.m01_ssp.path,nsxt_policy_group.m01_ssp.path]
+    scope              = [nsxt_policy_group.m01_vc.path,nsxt_policy_group.m01_sspi.path,nsxt_policy_group.m01_ssp.path]
     action             = "ALLOW"
     logged             = false
   }
@@ -137,7 +137,7 @@ resource "nsxt_policy_security_policy" "m01_vc_policy" {
     display_name       = "NSX to vCenter"
     source_groups      = [nsxt_policy_group.m01_nsx.path]
     destination_groups = [nsxt_policy_group.m01_vc.path]
-    services           = [data.nsxt_policy_service.https.path,data.nsxt_policy_service.tcp_9087.path]
+    services           = [data.nsxt_policy_service.https.path,data.nsxt_policy_service.http.path,data.nsxt_policy_service.tcp_9087.path]
     action             = "ALLOW"
     scope              = [nsxt_policy_group.m01_vc.path]
     logged             = false
@@ -263,7 +263,7 @@ resource "nsxt_policy_security_policy" "w01_vc_policy" {
     display_name       = "vCenter and NSX"
     source_groups      = [nsxt_policy_group.w01_vc.path,nsxt_policy_group.w01_nsx.path]
     destination_groups = [nsxt_policy_group.w01_vc.path,nsxt_policy_group.w01_nsx.path]
-    services           = [data.nsxt_policy_service.http.path]
+    services           = [data.nsxt_policy_service.https.path,data.nsxt_policy_service.http.path,data.nsxt_policy_service.tcp_9087.path]
     action             = "ALLOW"
     scope              = [nsxt_policy_group.w01_vc.path,nsxt_policy_group.w01_nsx.path]
     logged             = false

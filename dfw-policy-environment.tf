@@ -25,11 +25,29 @@ resource "nsxt_policy_security_policy" "vcf_ext_environment" {
     logged             = false
   }
 
-    rule {
+  rule {
     display_name       = "VCF Automation Cloud User Access"
     destination_groups = [nsxt_policy_group.vcf_automation.path]
     services           = [data.nsxt_policy_service.https.path]
     profiles           = [data.nsxt_policy_context_profile.cxt_ssl.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "VCF01 Backup Traffic"
+    source_groups      = [nsxt_policy_group.vcf_f.path]
+    destination_groups = [nsxt_policy_group.backup_svc.path]
+    services           = [data.nsxt_policy_service.ssh.path,data.nsxt_policy_service.ftp.path,data.nsxt_policy_service.icmp_all.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "VCF01 Mail Server Traffic"
+    source_groups      = [nsxt_policy_group.vcf_f.path]
+    destination_groups = [nsxt_policy_group.smtp_svc.path]
+    services           = [data.nsxt_policy_service.smtp.path,data.nsxt_policy_service.smtp_tls.path]
     action             = "ALLOW"
     logged             = false
   }
@@ -97,6 +115,7 @@ resource "nsxt_policy_security_policy" "vcf_fm_environment" {
     scope              = [nsxt_policy_group.vcf_fm.path]
     action             = "ALLOW"
     logged             = true
+    log_label          = "vcf_fm"
   }
 }
 
@@ -153,6 +172,7 @@ resource "nsxt_policy_security_policy" "vcf_mgmt_environment" {
     scope              = [nsxt_policy_group.vcf01_mgmt.path]
     action             = "ALLOW"
     logged             = true
+    log_label          = "vcf01_mgmt"
   }
 }
 
@@ -179,6 +199,7 @@ resource "nsxt_policy_security_policy" "vcf_m01_environment" {
     scope              = [nsxt_policy_group.vcf01_m01.path]
     action             = "ALLOW"
     logged             = true
+    log_label          = "vcf01_m01"
   }
 }
 
@@ -205,6 +226,7 @@ resource "nsxt_policy_security_policy" "vcf_w01_environment" {
     scope              = [nsxt_policy_group.vcf01_w01.path]
     action             = "ALLOW"
     logged             = true
+    log_label          = "vcf01_w01"
   }
 }
 

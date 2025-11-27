@@ -1,21 +1,33 @@
-data "nsxt_policy_vm" "vm14" {
+data "nsxt_policy_vm" "vm17" {
   display_name = var.w01_vcenter
 }
 
-data "nsxt_policy_vm" "vm15" {
+data "nsxt_policy_vm" "vm18" {
   display_name = var.w01_nsx_manager_a
 }
 
-#data "nsxt_policy_vm" "vm16" {
+#data "nsxt_policy_vm" "vm19" {
 #  display_name = var.w01_nsx_manager_b
 #}
 #
-#data "nsxt_policy_vm" "vm17" {
+#data "nsxt_policy_vm" "vm20" {
 #  display_name = var.w01_nsx_manager_c
 #}
 
-resource "nsxt_policy_vm_tags" "vm14_tags" {
-  instance_id = data.nsxt_policy_vm.vm14.id
+data "nsxt_policy_vm" "vm21" {
+  display_name = var.w01_avi_controller_a
+}
+
+data "nsxt_policy_vm" "vm22" {
+  display_name = var.w01_avi_controller_a
+}
+
+data "nsxt_policy_vm" "vm23" {
+  display_name = var.w01_avi_controller_a
+}
+
+resource "nsxt_policy_vm_tags" "vm17_tags" {
+  instance_id = data.nsxt_policy_vm.vm17.id
 
   tag {
     scope = "w01"
@@ -23,8 +35,8 @@ resource "nsxt_policy_vm_tags" "vm14_tags" {
   }
 }
 
-resource "nsxt_policy_vm_tags" "vm15_tags" {
-  instance_id = data.nsxt_policy_vm.vm15.id
+resource "nsxt_policy_vm_tags" "vm18_tags" {
+  instance_id = data.nsxt_policy_vm.vm18.id
 
   tag {
     scope = "w01"
@@ -32,8 +44,8 @@ resource "nsxt_policy_vm_tags" "vm15_tags" {
   }
 }
 
-#resource "nsxt_policy_vm_tags" "vm16_tags" {
-#  instance_id = data.nsxt_policy_vm.vm16.id
+#resource "nsxt_policy_vm_tags" "vm19_tags" {
+#  instance_id = data.nsxt_policy_vm.vm19.id
 #
 #  tag {
 #    scope = "w01"
@@ -41,12 +53,39 @@ resource "nsxt_policy_vm_tags" "vm15_tags" {
 #  }
 #}
 #
-#resource "nsxt_policy_vm_tags" "vm17_tags" {
-#  instance_id = data.nsxt_policy_vm.vm17.id
+#resource "nsxt_policy_vm_tags" "vm20_tags" {
+#  instance_id = data.nsxt_policy_vm.vm20.id
 #
 #  tag {
 #    scope = "w01"
 #    tag   = "nsx01"
+#  }
+#}
+
+resource "nsxt_policy_vm_tags" "vm21_tags" {
+  instance_id = data.nsxt_policy_vm.vm21.id
+
+  tag {
+    scope = "w01"
+    tag   = "avi01"
+  }
+}
+
+#resource "nsxt_policy_vm_tags" "vm22_tags" {
+#  instance_id = data.nsxt_policy_vm.vm22.id
+#
+#  tag {
+#    scope = "w01"
+#    tag   = "avi01"
+#  }
+#}
+#
+#resource "nsxt_policy_vm_tags" "vm23_tags" {
+#  instance_id = data.nsxt_policy_vm.vm23.id
+#
+#  tag {
+#    scope = "w01"
+#    tag   = "avi01"
 #  }
 #}
 
