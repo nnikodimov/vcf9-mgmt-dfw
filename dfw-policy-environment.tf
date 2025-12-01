@@ -80,7 +80,7 @@ resource "nsxt_policy_security_policy" "vcf_fm_environment" {
     logged             = false
   }
 
-    rule {
+  rule {
     display_name       = "VCF Automation to Workload Domains"
     source_groups      = [nsxt_policy_group.vcf_automation.path]
     destination_groups = [nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
@@ -89,63 +89,6 @@ resource "nsxt_policy_security_policy" "vcf_fm_environment" {
     action             = "ALLOW"
     logged             = false
   }
-
-  rule {
-    display_name       = "VCF Ops Cloud Proxy to VCF Ops"
-    source_groups      = [nsxt_policy_group.vcf01_ops_cp.path]
-    destination_groups = [nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_ops_fm.path]
-    scope              = [nsxt_policy_group.vcf01_ops_cp.path,nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_ops_fm.path]
-    services           = [data.nsxt_policy_service.https.path]
-    action             = "ALLOW"
-    logged             = false
-  }
-
-  rule {
-    display_name       = "VCF Ops for Net Collector to VCF Ops for Net"
-    source_groups      = [nsxt_policy_group.vcf01_ops_net_cn.path]
-    destination_groups = [nsxt_policy_group.vcf_ops_net.path]
-    scope              = [nsxt_policy_group.vcf01_ops_net_cn.path,nsxt_policy_group.vcf_ops_net.path]
-    services           = [data.nsxt_policy_service.https.path]
-    action             = "ALLOW"
-    logged             = false
-  }
-
-  rule {
-    display_name       = "VCF Fleet Management Lock Down"
-    scope              = [nsxt_policy_group.vcf_fm.path]
-    action             = "ALLOW"
-    logged             = true
-    log_label          = "vcf_fm"
-  }
-}
-
-resource "nsxt_policy_security_policy" "vcf_mgmt_environment" {
-  display_name = "VCF01 Management Policy"
-  description  = "VCF01 Management Policy"
-  category     = "Environment"
-  locked       = false
-  stateful     = true
-  tcp_strict   = true
-  sequence_number = 3
-
-  rule {
-    display_name       = "VCF01 Management Intra Zone Traffic"
-    source_groups      = [nsxt_policy_group.vcf01_mgmt.path]
-    destination_groups = [nsxt_policy_group.vcf01_mgmt.path]
-    scope              = [nsxt_policy_group.vcf01_mgmt.path]
-    action             = "JUMP_TO_APPLICATION"
-    logged             = false
-  }
-
-  rule {
-    display_name       = "SDDC Manager to Workload Domains"
-    source_groups      = [nsxt_policy_group.vcf01_sddc.path]
-    destination_groups = [nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
-    services           = [data.nsxt_policy_service.https.path,data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_all.path]
-    scope              = [nsxt_policy_group.vcf01_sddc.path,nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
-    action             = "ALLOW"
-    logged             = false
-  } 
 
   rule {
     display_name       = "VCF Ops Cloud Proxy to Workload Domains"
@@ -166,13 +109,23 @@ resource "nsxt_policy_security_policy" "vcf_mgmt_environment" {
     action             = "ALLOW"
     logged             = false
   } 
+  
+  rule {
+    display_name       = "SDDC Manager to Workload Domains"
+    source_groups      = [nsxt_policy_group.vcf01_sddc.path]
+    destination_groups = [nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
+    services           = [data.nsxt_policy_service.https.path,data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_all.path]
+    scope              = [nsxt_policy_group.vcf01_sddc.path,nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
+    action             = "ALLOW"
+    logged             = false
+  }
 
   rule {
-    display_name       = "VCF01 Management Lock Down"
-    scope              = [nsxt_policy_group.vcf01_mgmt.path]
+    display_name       = "VCF Fleet Management Lock Down"
+    scope              = [nsxt_policy_group.vcf_fm.path]
     action             = "ALLOW"
     logged             = true
-    log_label          = "vcf01_mgmt"
+    log_label          = "vcf_fm"
   }
 }
 
@@ -183,7 +136,7 @@ resource "nsxt_policy_security_policy" "vcf_m01_environment" {
   locked       = false
   stateful     = true
   tcp_strict   = true
-  sequence_number = 4
+  sequence_number = 3
 
   rule {
     display_name       = "VCF Management Domain Intra Zone Traffic"
@@ -210,7 +163,7 @@ resource "nsxt_policy_security_policy" "vcf_w01_environment" {
   locked       = false
   stateful     = true
   tcp_strict   = true
-  sequence_number = 5
+  sequence_number = 4
 
   rule {
     display_name       = "VCF Workload 01 Domain Intra Zone Traffic"

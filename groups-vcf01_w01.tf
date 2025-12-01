@@ -125,6 +125,30 @@ resource "nsxt_policy_group" "w01_nsx" {
   }
 }
 
+resource "nsxt_policy_group" "w01_avi" {
+  nsx_id       = "W01_AVI"
+  display_name = "W01_AVI"
+  criteria {
+    condition {
+      member_type = "VirtualMachine"
+      key         = "Tag"
+      operator    = "EQUALS"
+      value       = "w01|avi01"
+    }
+  }
+}
+
+resource "nsxt_policy_group" "w01_avi_se" {
+  nsx_id       = "W01_AVI_SE"
+  display_name = "W01_AVI_SE"
+  
+  criteria {
+    ipaddress_expression {
+      ip_addresses = ["172.16.23.11-172.16.23.100"]
+    }
+  }
+}
+
 resource "nsxt_policy_group" "w01_edges" {
   nsx_id       = "W01_EDGES"
   display_name = "W01_EDGES"

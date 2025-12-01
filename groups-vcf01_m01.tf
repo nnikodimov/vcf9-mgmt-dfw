@@ -138,6 +138,17 @@ resource "nsxt_policy_group" "m01_avi" {
   }
 }
 
+resource "nsxt_policy_group" "m01_avi_se" {
+  nsx_id       = "M01_AVI_SE"
+  display_name = "M01_AVI_SE"
+  
+  criteria {
+    ipaddress_expression {
+      ip_addresses = ["172.16.22.11-172.16.22.100"]
+    }
+  }
+}
+
 resource "nsxt_policy_group" "m01_edges" {
   nsx_id       = "M01_EDGES"
   display_name = "M01_EDGES"
