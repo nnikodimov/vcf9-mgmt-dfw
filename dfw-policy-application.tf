@@ -17,11 +17,21 @@ resource "nsxt_policy_security_policy" "vcfops_policy" {
     logged             = false
   }
 
+    rule {
+    display_name       = "VCF Ops to VCFA"
+    source_groups      = [nsxt_policy_group.vcf_ops.path]
+    destination_groups = [nsxt_policy_group.vcf_a.path]
+    scope              = [nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_a.path]
+    services           = [data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
   rule {
-    display_name       = "VCF Ops Cloud Proxy to VCF Ops"
+    display_name       = "VCF Ops Cloud Proxy to VCF Ops, VCF Ops FM and SDDC"
     source_groups      = [nsxt_policy_group.vcf01_ops_cp.path]
-    destination_groups = [nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_ops_fm.path]
-    scope              = [nsxt_policy_group.vcf01_ops_cp.path,nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_ops_fm.path]
+    destination_groups = [nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_ops_fm.path,nsxt_policy_group.vcf01_sddc.path]
+    scope              = [nsxt_policy_group.vcf01_ops_cp.path,nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_ops_fm.path,nsxt_policy_group.vcf01_sddc.path]
     services           = [data.nsxt_policy_service.https.path]
     action             = "ALLOW"
     logged             = false
@@ -30,7 +40,7 @@ resource "nsxt_policy_security_policy" "vcfops_policy" {
   rule {
     display_name       = "VCF Operations Lock Down"
     scope              = [nsxt_policy_group.vcf01_ops_cp.path,nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_ops_fm.path]
-    action             = "ALLOW"
+    action             = "DROP"
     logged             = true
     log_label          = "vcf_ops"
   }
@@ -48,7 +58,7 @@ resource "nsxt_policy_security_policy" "vcfops_logs_policy" {
   rule {
     display_name       = "VCF Operations for Logs Lock Down"
     scope              = [nsxt_policy_group.vcf_ops_logs.path]
-    action             = "ALLOW"
+    action             = "DROP"
     logged             = true
     log_label          = "vcf_ops_logs"
   }
@@ -76,7 +86,7 @@ resource "nsxt_policy_security_policy" "vcfops_net_policy" {
   rule {
     display_name       = "VCF Operations for Networks Lock Down"
     scope              = [nsxt_policy_group.vcf01_ops_net_cn.path,nsxt_policy_group.vcf_ops_net.path]
-    action             = "ALLOW"
+    action             = "DROP"
     logged             = true
     log_label          = "vcf_ops_net"
   }
@@ -92,19 +102,19 @@ resource "nsxt_policy_security_policy" "vcfa_policy" {
   sequence_number = 4
 
   rule {
-    display_name       = "VCF Automation to Workload Domains"
-    source_groups      = [nsxt_policy_group.vcf_automation.path]
-    destination_groups = [nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
-    scope              = [nsxt_policy_group.vcf_automation.path,nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
+    display_name       = "VCF Automation Cloud User Access"
+    destination_groups = [nsxt_policy_group.vcf_a_lb.path]
     services           = [data.nsxt_policy_service.https.path]
+    profiles           = [data.nsxt_policy_context_profile.cxt_ssl.path]
+    scope              = [nsxt_policy_group.vcf_a.path]
     action             = "ALLOW"
     logged             = false
   }
 
   rule {
     display_name       = "VCF Automation Lock Down"
-    scope              = [nsxt_policy_group.vcf_automation.path]
-    action             = "ALLOW"
+    scope              = [nsxt_policy_group.vcf_a.path]
+    action             = "DROP"
     logged             = true
     log_label          = "vcfa"
   }
@@ -200,7 +210,7 @@ resource "nsxt_policy_security_policy" "m01_ssp_policy" {
   rule {
     display_name       = "Management Domain SSP Lock Down"
     scope              = [nsxt_policy_group.m01_sspi.path,nsxt_policy_group.m01_ssp.path]
-    action             = "ALLOW"
+    action             = "DROP"
     logged             = true
     log_label          = "m01_ssp"
   }
@@ -268,7 +278,7 @@ resource "nsxt_policy_security_policy" "m01_avi_policy" {
   rule {
     display_name       = "Avi Lock Down"
     scope              = [nsxt_policy_group.m01_avi.path]
-    action             = "ALLOW"
+    action             = "DROP"
     logged             = true
     log_label          = "m01_avi"
   }
@@ -326,7 +336,7 @@ resource "nsxt_policy_security_policy" "m01_vc_policy" {
   rule {
     display_name       = "vCenter Lock Down"
     scope              = [nsxt_policy_group.m01_vc.path]
-    action             = "ALLOW"
+    action             = "DROP"
     logged             = true
     log_label          = "m01_vc"
   }
@@ -472,7 +482,7 @@ resource "nsxt_policy_security_policy" "w01_avi_policy" {
   rule {
     display_name       = "Avi Lock Down"
     scope              = [nsxt_policy_group.w01_avi.path]
-    action             = "ALLOW"
+    action             = "DROP"
     logged             = true
     log_label          = "w01_avi"
   }
@@ -520,7 +530,7 @@ resource "nsxt_policy_security_policy" "w01_vc_policy" {
   rule {
     display_name       = "vCenter Lock Down"
     scope              = [nsxt_policy_group.w01_vc.path]
-    action             = "ALLOW"
+    action             = "DROP"
     logged             = true
     log_label          = "w01_vc"
   }
@@ -535,25 +545,15 @@ resource "nsxt_policy_security_policy" "w01_nsx_policy" {
   tcp_strict   = true
   sequence_number = 11
 
-#  rule {
-#    display_name       = "NSX to SDDC Manager"
-#    source_groups      = [nsxt_policy_group.w01_nsx.path]
-#    destination_groups = [nsxt_policy_group.sddc_mgr.path]
-#    services           = [data.nsxt_policy_service.ssh.path]
-#    action             = "ALLOW"
-#    scope              = [nsxt_policy_group.sddc_mgr.path,nsxt_policy_group.w01_nsx.path]
-#    logged             = false
-#  }
-
-  rule {
-    display_name       = "NSX Messaging"
-    source_groups      = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
-    destination_groups = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
-    services           = [nsxt_policy_service.tcp_1234_1235.path,nsxt_policy_service.tcp_5671.path]
-    action             = "ALLOW"
-    scope              = [nsxt_policy_group.w01_nsx.path]
-    logged             = false
-  }
+ # rule {
+ #   display_name       = "NSX Messaging"
+ #   source_groups      = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
+ #   destination_groups = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
+ #   services           = [nsxt_policy_service.tcp_1234_1235.path,nsxt_policy_service.tcp_5671.path]
+ #   action             = "ALLOW"
+ #   scope              = [nsxt_policy_group.w01_nsx.path]
+ #   logged             = false
+ # }
 
   rule {
     display_name       = "NSX Manager Cluster"
@@ -568,7 +568,7 @@ resource "nsxt_policy_security_policy" "w01_nsx_policy" {
   rule {
     display_name       = "NSX Lock Down"
     scope              = [nsxt_policy_group.w01_nsx.path]
-    action             = "ALLOW"
+    action             = "DROP"
     logged             = true
     log_label          = "w01_nsx"
   }

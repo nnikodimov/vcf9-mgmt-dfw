@@ -47,7 +47,6 @@ resource "nsxt_policy_security_policy" "vcf_infrastructure" {
 
   rule {
     display_name       = "VCF Fleet Management Lock Down"
-    scope              = [nsxt_policy_group.vcf_f.path]
     services           = [data.nsxt_policy_service.dns_udp.path,data.nsxt_policy_service.dns_tcp.path,data.nsxt_policy_service.ntp.path,data.nsxt_policy_service.dhcp_server.path]
     action             = "DROP"
     logged             = true

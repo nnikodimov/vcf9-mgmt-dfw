@@ -180,9 +180,9 @@ resource "nsxt_policy_group" "vcf01_ops_net_cn" {
   }
 }
 
-resource "nsxt_policy_group" "vcf_automation" {
-  nsx_id       = "VCF_AUTOMATION"
-  display_name = "VCF_AUTOMATION"
+resource "nsxt_policy_group" "vcf_a" {
+  nsx_id       = "VCF_A"
+  display_name = "VCF_A"
   criteria {
     condition {
       member_type = "VirtualMachine"
@@ -202,6 +202,16 @@ resource "nsxt_policy_group" "vcf01_sddc" {
       key         = "Tag"
       operator    = "EQUALS"
       value       = "vcf01_m|sddc"
+    }
+  }
+}
+
+resource "nsxt_policy_group" "vcf_a_lb" {
+  nsx_id       = "VCF_A_LB"
+  display_name = "VCF_A_LB"
+  criteria {
+    ipaddress_expression {
+      ip_addresses = ["172.16.10.26"]
     }
   }
 }
