@@ -14,7 +14,7 @@ siem_server            = "192.168.110.12"
 
 vcfops01               = "vcfops01"
 vcfopslcm              = "vrslcm"
-vcfops_logs            = "vcfops_logs"
+vcfops_logs            = "vcfops-logs"
 vcfops_net             = "vcfops_net"
 vcfa01                 = "vcfa01-kkbr5"
 

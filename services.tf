@@ -302,6 +302,16 @@ resource "nsxt_policy_service" "tcp_9092" {
   }
 }
 
+resource "nsxt_policy_service" "tcp_30000_30005" {
+  description  = "VCF Ops LCM"
+  display_name = "TCP-30000_30005"
+
+  l4_port_set_entry {
+    protocol          = "TCP"
+    destination_ports = ["30000-30005"]
+  }
+}
+
 resource "nsxt_policy_context_profile_custom_attribute" "custom_fqdn1" {
   key       = "DOMAIN_NAME"
   attribute = "*.broadcom.com"

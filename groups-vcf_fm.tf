@@ -217,8 +217,8 @@ resource "nsxt_policy_group" "vcf_a_lb" {
 }
 
 resource "nsxt_policy_group" "vcf_fm" {
-  nsx_id       = "VCF_FLEET_MGMT"
-  display_name = "VCF_FLEET_MGMT"
+  nsx_id       = "VCF_FM"
+  display_name = "VCF_FM"
   criteria {
     condition {
       member_type = "VirtualMachine"

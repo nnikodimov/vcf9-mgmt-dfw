@@ -40,9 +40,19 @@ resource "nsxt_policy_security_policy" "vcf_infrastructure" {
     display_name       = "VCF01 AD Traffic"
     source_groups      = [nsxt_policy_group.vcf_f.path]
     destination_groups = [nsxt_policy_group.ad_svc.path]
+    services           = [data.nsxt_policy_service.activdir.path]
     action             = "ALLOW"
     logged             = false
-    services           = [data.nsxt_policy_service.activdir.path]
+
+  }
+
+  rule {
+    display_name       = "VCF01 Syslog Traffic"
+    source_groups      = [nsxt_policy_group.vcf_f.path]
+    destination_groups = [nsxt_policy_group.vcf_ops_logs.path]
+    services           = [data.nsxt_policy_service.syslog_tcp.path,data.nsxt_policy_service.syslog_udp.path,nsxt_policy_service.tcp_9543.path]
+    action             = "ALLOW"
+    logged             = false
   }
 
   rule {
