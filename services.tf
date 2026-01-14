@@ -328,7 +328,7 @@ resource "nsxt_policy_service" "tcp_1991" {
 
 resource "nsxt_policy_service" "udp_2055" {
   description  = "VCF Operations for Networks udp-2055"
-  display_name = "UDP-2025"
+  display_name = "UDP-2055"
 
   l4_port_set_entry {
     protocol          = "UDP"
