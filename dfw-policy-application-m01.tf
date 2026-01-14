@@ -100,7 +100,7 @@ resource "nsxt_policy_security_policy" "m01_vc_policy" {
     display_name       = "vCenter to Hosts"
     source_groups      = [nsxt_policy_group.m01_vc.path]
     destination_groups = [nsxt_policy_group.m01_hosts.path]
-    services           = [data.nsxt_policy_service.update_manager.path,data.nsxt_policy_service.icmp_all.path]
+    services           = [data.nsxt_policy_service.update_manager.path,data.nsxt_policy_service.icmp_all.path,nsxt_policy_service.tcp_1443.path]
     action             = "ALLOW"
     logged             = false
   }

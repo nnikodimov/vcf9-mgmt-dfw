@@ -28,8 +28,6 @@ resource "nsxt_policy_security_policy" "vcf_f_environment" {
   
   rule {
     display_name       = "VCF Automation Portal Access"
-    source_groups      = [nsxt_policy_group.vcf_f.path]
-    sources_excluded   = true
     destination_groups = [nsxt_policy_group.vcf_a.path]
     services           = [data.nsxt_policy_service.https.path]
     action             = "JUMP_TO_APPLICATION"
@@ -84,10 +82,55 @@ resource "nsxt_policy_security_policy" "vcf_fm_environment" {
   }
 
   rule {
-    display_name       = "SDDC Manager to to VCF01 Instance"
+    display_name       = "SDDC Manager to VCF01 Instance"
     source_groups      = [nsxt_policy_group.vcf01_sddc.path]
     destination_groups = [nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
-    services           = [data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_all.path]
+    services           = [data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_echo.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "VCF OPS CP to VCF01 Instance"
+    source_groups      = [nsxt_policy_group.vcf01_ops_cp.path]
+    destination_groups = [nsxt_policy_group.vcf_fm.path,nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
+    services           = [data.nsxt_policy_service.icmp_echo.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "W01 Supervisor to VCF OPS CP"
+    source_groups      = [nsxt_policy_group.w01_sup01.path]
+    destination_groups = [nsxt_policy_group.vcf01_ops_cp.path]
+    services           = [nsxt_policy_service.tcp_8443.path]
+    action             = "ALLOW"
+    logged             = false
+  }  
+  
+  rule {
+    display_name       = "VCF01 to VCF Ops for Net"
+    source_groups      = [nsxt_policy_group.vcf01_m01.path,nsxt_policy_group.vcf01_w01.path]
+    destination_groups = [nsxt_policy_group.vcf01_ops_net_cn.path]
+    services           = [data.nsxt_policy_service.https.path,nsxt_policy_service.tcp_1991.path,nsxt_policy_service.udp_2055.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "VCFA to W01 Supervisor"
+    source_groups      = [nsxt_policy_group.vcf_a.path]
+    destination_groups = [nsxt_policy_group.w01_sup01.path]
+    services           = [nsxt_policy_service.tcp_6443.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "W01 Supervisor to VCFA"
+    source_groups      = [nsxt_policy_group.w01_sup01.path]
+    destination_groups = [nsxt_policy_group.vcf_a.path]
+    services           = [data.nsxt_policy_service.https.path]
     action             = "ALLOW"
     logged             = false
   }
@@ -98,7 +141,7 @@ resource "nsxt_policy_security_policy" "vcf_fm_environment" {
     destination_groups = [nsxt_policy_group.vcf_fm.path]
     action             = "JUMP_TO_APPLICATION"
     logged             = false
-  } 
+  }  
 
   rule {
     display_name       = "Lock Down"
@@ -128,10 +171,28 @@ resource "nsxt_policy_security_policy" "vcf01_m01_environment" {
   }
 
   rule {
-    display_name       = "SDDC Manager to to VCF01 Management Domain"
+    display_name       = "SDDC Manager to VCF01 Management Domain"
     source_groups      = [nsxt_policy_group.vcf01_sddc.path]
     destination_groups = [nsxt_policy_group.vcf01_m01.path]
     services           = [data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_all.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "VCF OPS CP to VCF01 Management Domain"
+    source_groups      = [nsxt_policy_group.vcf01_ops_cp.path]
+    destination_groups = [nsxt_policy_group.vcf01_m01.path]
+    services           = [data.nsxt_policy_service.icmp_echo.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "VCF01 Management Domain to VCF Ops for Net"
+    source_groups      = [nsxt_policy_group.vcf01_m01.path]
+    destination_groups = [nsxt_policy_group.vcf01_ops_net_cn.path]
+    services           = [data.nsxt_policy_service.https.path,nsxt_policy_service.tcp_1991.path,nsxt_policy_service.udp_2055.path]
     action             = "ALLOW"
     logged             = false
   }
@@ -176,6 +237,24 @@ resource "nsxt_policy_security_policy" "vcf01_w01_environment" {
     source_groups      = [nsxt_policy_group.vcf01_sddc.path]
     destination_groups = [nsxt_policy_group.vcf01_w01.path]
     services           = [data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_all.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "VCF OPS CP to VCF01 Workload Domain 01"
+    source_groups      = [nsxt_policy_group.vcf01_ops_cp.path]
+    destination_groups = [nsxt_policy_group.vcf01_w01.path]
+    services           = [data.nsxt_policy_service.icmp_echo.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "VCF01 Workload Domain 01 to VCF Ops for Net"
+    source_groups      = [nsxt_policy_group.vcf01_w01.path]
+    destination_groups = [nsxt_policy_group.vcf01_ops_net_cn.path]
+    services           = [data.nsxt_policy_service.https.path,nsxt_policy_service.tcp_1991.path,nsxt_policy_service.udp_2055.path]
     action             = "ALLOW"
     logged             = false
   }

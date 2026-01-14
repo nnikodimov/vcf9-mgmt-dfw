@@ -18,9 +18,18 @@ resource "nsxt_policy_security_policy" "vcfops_policy" {
   }
 
   rule {
-    display_name       = "VCF Ops to VCFA and VCFOPS_LOGS"
+    display_name       = "VCF Ops to VCFA, VCFOPS_LOGS and VCFOPS_NET"
     source_groups      = [nsxt_policy_group.vcf_ops.path]
-    destination_groups = [nsxt_policy_group.vcf_a.path,nsxt_policy_group.vcf_ops_logs.path]
+    destination_groups = [nsxt_policy_group.vcf_a.path,nsxt_policy_group.vcf_ops_logs.path,nsxt_policy_group.vcf_ops_net.path]
+    services           = [data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "VCF Ops for Logs to  VCF Ops"
+    source_groups      = [nsxt_policy_group.vcf_ops_logs.path]
+    destination_groups = [nsxt_policy_group.vcf_ops.path]
     services           = [data.nsxt_policy_service.https.path]
     action             = "ALLOW"
     logged             = false
@@ -34,7 +43,7 @@ resource "nsxt_policy_security_policy" "vcfops_policy" {
     action             = "ALLOW"
     logged             = false
   }
-
+  
   rule {
     display_name       = "VCF Operations Lock Down"
     action             = "DROP"
@@ -55,8 +64,8 @@ resource "nsxt_policy_security_policy" "vcfops_logs_policy" {
 
   rule {
     display_name       = "VCF Ops VCFOPS_LOGS"
-    source_groups      = [nsxt_policy_group.vcf_ops.path]
-    destination_groups = [nsxt_policy_group.vcf_ops_logs.path]
+    source_groups      = [nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_ops_logs.path]
+    destination_groups = [nsxt_policy_group.vcf_ops.path,nsxt_policy_group.vcf_ops_logs.path]
     services           = [data.nsxt_policy_service.https.path]
     action             = "ALLOW"
     logged             = false

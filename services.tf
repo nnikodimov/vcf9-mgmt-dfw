@@ -2,6 +2,10 @@ data "nsxt_policy_service" "icmp_all" {
   display_name = "ICMP ALL"
 }
 
+data "nsxt_policy_service" "icmp_echo" {
+  display_name = "ICMP Echo Request"
+}
+
 data "nsxt_policy_service" "dns_tcp" {
   display_name = "DNS-TCP"
 }
@@ -309,6 +313,36 @@ resource "nsxt_policy_service" "tcp_30000_30005" {
   l4_port_set_entry {
     protocol          = "TCP"
     destination_ports = ["30000-30005"]
+  }
+}
+
+resource "nsxt_policy_service" "tcp_1991" {
+  description  = "VCF Operations for Networks tcp-1991"
+  display_name = "TCP-1991"
+
+  l4_port_set_entry {
+    protocol          = "TCP"
+    destination_ports = ["1991"]
+  }
+}
+
+resource "nsxt_policy_service" "udp_2055" {
+  description  = "VCF Operations for Networks udp-2055"
+  display_name = "UDP-2025"
+
+  l4_port_set_entry {
+    protocol          = "UDP"
+    destination_ports = ["2055"]
+  }
+}
+
+resource "nsxt_policy_service" "tcp_1443" {
+  description  = "IOFilterVP service"
+  display_name = "TCP-1443"
+
+  l4_port_set_entry {
+    protocol          = "TCP"
+    destination_ports = ["1443"]
   }
 }
 

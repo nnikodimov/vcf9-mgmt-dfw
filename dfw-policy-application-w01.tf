@@ -100,7 +100,7 @@ resource "nsxt_policy_security_policy" "w01_vc_policy" {
     display_name       = "vCenter to Hosts"
     source_groups      = [nsxt_policy_group.w01_vc.path]
     destination_groups = [nsxt_policy_group.w01_hosts.path]
-    services           = [data.nsxt_policy_service.update_manager.path,data.nsxt_policy_service.icmp_all.path]
+    services           = [data.nsxt_policy_service.update_manager.path,data.nsxt_policy_service.icmp_all.path,nsxt_policy_service.tcp_1443.path]
     action             = "ALLOW"
     logged             = false
   }
@@ -124,9 +124,9 @@ resource "nsxt_policy_security_policy" "w01_vc_policy" {
   }
 
   rule {
-    display_name       = "NSX to vCenter"
-    source_groups      = [nsxt_policy_group.w01_nsx.path]
-    destination_groups = [nsxt_policy_group.w01_vc.path]
+    display_name       = "vCenter to/from NSX"
+    source_groups      = [nsxt_policy_group.w01_vc.path,nsxt_policy_group.w01_nsx.path]
+    destination_groups = [nsxt_policy_group.w01_vc.path,nsxt_policy_group.w01_nsx.path]
     services           = [data.nsxt_policy_service.https.path,data.nsxt_policy_service.http.path,data.nsxt_policy_service.tcp_9087.path]
     action             = "ALLOW"
     logged             = false
@@ -149,7 +149,25 @@ resource "nsxt_policy_security_policy" "w01_vc_policy" {
     action             = "ALLOW"
     logged             = false
   }
-
+  
+  rule {
+    display_name       = "vCenter to Supervisor"
+    source_groups      = [nsxt_policy_group.w01_vc.path]
+    destination_groups = [nsxt_policy_group.w01_sup01.path]
+    services           = [nsxt_policy_service.tcp_6443.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "Supervisor to vCenter"
+    source_groups      = [nsxt_policy_group.w01_sup01.path]
+    destination_groups = [nsxt_policy_group.w01_vc.path]
+    services           = [data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
   rule {
     display_name       = "vCenter Lock Down"
     scope              = [nsxt_policy_group.w01_vc.path]
@@ -169,21 +187,48 @@ resource "nsxt_policy_security_policy" "w01_nsx_policy" {
   scope        = [nsxt_policy_group.w01_nsx.path]
   sequence_number = 10
 
- # rule {
- #   display_name       = "NSX Messaging"
- #   source_groups      = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
- #   destination_groups = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
- #   services           = [nsxt_policy_service.tcp_1234_1235.path,nsxt_policy_service.tcp_5671.path]
- #   action             = "ALLOW"
- #   scope              = [nsxt_policy_group.w01_nsx.path]
- #   logged             = false
- # }
+  rule {
+    display_name       = "NSX Messaging"
+    source_groups      = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
+    destination_groups = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
+    services           = [nsxt_policy_service.tcp_1234_1235.path,nsxt_policy_service.tcp_5671.path]
+    action             = "ALLOW"
+    scope              = [nsxt_policy_group.w01_nsx.path]
+    logged             = false
+  }
 
+  rule {
+    display_name       = "vCenter to/from NSX"
+    source_groups      = [nsxt_policy_group.w01_vc.path,nsxt_policy_group.w01_nsx.path]
+    destination_groups = [nsxt_policy_group.w01_vc.path,nsxt_policy_group.w01_nsx.path]
+    services           = [data.nsxt_policy_service.https.path,data.nsxt_policy_service.http.path,data.nsxt_policy_service.tcp_9087.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
   rule {
     display_name       = "NSX Manager Cluster"
     source_groups      = [nsxt_policy_group.w01_nsx.path]
     destination_groups = [nsxt_policy_group.w01_nsx.path]
     services           = [nsxt_policy_service.tcp_9000.path,nsxt_policy_service.tcp_9040.path,data.nsxt_policy_service.icmp_all.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "Avi to VCF01 Workload Domain 01 NSX"
+    source_groups      = [nsxt_policy_group.w01_avi.path]
+    destination_groups = [nsxt_policy_group.w01_nsx.path]
+    services           = [data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+  
+  rule {
+    display_name       = "Supervisor to NSX"
+    source_groups      = [nsxt_policy_group.w01_sup01.path]
+    destination_groups = [nsxt_policy_group.w01_nsx.path]
+    services           = [data.nsxt_policy_service.https.path]
     action             = "ALLOW"
     logged             = false
   }

@@ -152,6 +152,12 @@ resource "nsxt_policy_group" "w01_avi_se" {
 resource "nsxt_policy_group" "w01_edges" {
   nsx_id       = "W01_EDGES"
   display_name = "W01_EDGES"
+  group_type   = "IPAddress"
+  
+  tag {
+    scope = "w01"
+    tag   = "edges"
+  }
 
   criteria {
     ipaddress_expression {
@@ -163,10 +169,33 @@ resource "nsxt_policy_group" "w01_edges" {
 resource "nsxt_policy_group" "w01_hosts" {
   nsx_id       = "W01_HOSTS"
   display_name = "W01_HOSTS"
+  group_type   = "IPAddress"
+  
+  tag {
+    scope = "w01"
+    tag   = "hosts"
+  }
 
   criteria {
     ipaddress_expression {
       ip_addresses = [var.w01_hosts]
+    }
+  }
+}
+
+resource "nsxt_policy_group" "w01_sup01" {
+  nsx_id       = "W01_SUP01"
+  display_name = "W01_SUP01"
+  group_type   = "IPAddress"
+
+  tag {
+    scope = "w01"
+    tag   = "sup01"
+  }
+
+  criteria {
+    ipaddress_expression {
+      ip_addresses = [var.w01_sup01]
     }
   }
 }
@@ -203,19 +232,19 @@ resource "nsxt_policy_group" "w01_hosts" {
 #  }
 #}
 
-resource "nsxt_policy_group" "w01_ssp" {
-  nsx_id       = "W01_SSP"
-  display_name = "W01_SSP"
-
-  criteria {
-    condition {
-      member_type = "VirtualMachine"
-      key         = "Name"
-      operator    = "STARTSWITH"
-      value       = "w01-ssp-"
-    }
-  }
-}
+#resource "nsxt_policy_group" "w01_ssp" {
+#  nsx_id       = "W01_SSP"
+#  display_name = "W01_SSP"
+#
+#  criteria {
+#    condition {
+#      member_type = "VirtualMachine"
+#      key         = "Name"
+#      operator    = "STARTSWITH"
+#      value       = "w01-ssp-"
+#    }
+#  }
+#}
 
 #resource "nsxt_policy_group" "w01_sspm" {
 #  nsx_id       = "W01_SSPM"
@@ -229,11 +258,35 @@ resource "nsxt_policy_group" "w01_ssp" {
 #  }
 #}
 
+#resource "nsxt_policy_group" "vcf01_w01" {
+#  nsx_id       = "VCF01_W01"
+#  display_name = "VCF01_W01"
+#
+#  criteria {
+#    condition {
+#      member_type = "VirtualMachine"
+#      key         = "Tag"
+#      operator    = "EQUALS"
+#      value       = "w01|"
+#    }
+#  }
+#
+#  conjunction {
+#    operator = "OR"
+#  }
+#
+#  criteria {
+#    path_expression {
+#      member_paths = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path,nsxt_policy_group.w01_ssp.path]
+#    }
+#  }
+#}
+
 resource "nsxt_policy_group" "vcf01_w01" {
   nsx_id       = "VCF01_W01"
   display_name = "VCF01_W01"
 
-    criteria {
+  criteria {
     condition {
       member_type = "VirtualMachine"
       key         = "Tag"
@@ -247,8 +300,19 @@ resource "nsxt_policy_group" "vcf01_w01" {
   }
 
   criteria {
-    path_expression {
-      member_paths = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path,nsxt_policy_group.w01_ssp.path]
+    condition {
+	  member_type = "Group"
+	  key         = "GroupType"
+	  operator    = "EQUALS"
+      value       = "IPAddress"
+    }
+    condition {
+      member_type = "Group"
+	  key         = "Tag"
+      operator    = "EQUALS"
+      value       = "w01|"
     }
   }
 }
+
+

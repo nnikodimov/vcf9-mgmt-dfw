@@ -47,6 +47,7 @@ variable "w01_edges" {}
 variable "w01_hosts" {}
 variable "w01_sspi_vm" {} 
 variable "w01_sspm" {}
+variable "w01_sup01" {}
 
 variable "vm_management_dvpg" {}
 
