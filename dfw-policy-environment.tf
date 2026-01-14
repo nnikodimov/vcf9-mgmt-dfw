@@ -174,7 +174,7 @@ resource "nsxt_policy_security_policy" "vcf01_m01_environment" {
     display_name       = "SDDC Manager to VCF01 Management Domain"
     source_groups      = [nsxt_policy_group.vcf01_sddc.path]
     destination_groups = [nsxt_policy_group.vcf01_m01.path]
-    services           = [data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_all.path]
+    services           = [data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_echo.path]
     action             = "ALLOW"
     logged             = false
   }
@@ -236,7 +236,7 @@ resource "nsxt_policy_security_policy" "vcf01_w01_environment" {
     display_name       = "SDDC Manager to VCF01 Workload Domain 01"
     source_groups      = [nsxt_policy_group.vcf01_sddc.path]
     destination_groups = [nsxt_policy_group.vcf01_w01.path]
-    services           = [data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_all.path]
+    services           = [data.nsxt_policy_service.ssh.path,nsxt_policy_service.tcp_5480.path,data.nsxt_policy_service.icmp_echo.path]
     action             = "ALLOW"
     logged             = false
   }

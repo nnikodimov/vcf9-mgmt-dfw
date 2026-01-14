@@ -16,7 +16,7 @@ vcfops01               = "vcfops01"
 vcfopslcm              = "vrslcm"
 vcfops_logs            = "vcfops-logs"
 vcfops_net             = "vrni-platform"
-vcfa01                 = "vcfa01-m26l6"
+vcfa01                 = "vcfa01-"
 
 sddc                   = "sddcmgr"
 vcfops_cp              = "vcfopscp"

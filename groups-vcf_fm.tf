@@ -14,10 +14,6 @@ data "nsxt_policy_vm" "vm4" {
   display_name = var.vcfops_net
 }
 
-data "nsxt_policy_vm" "vm5" {
-  display_name = var.vcfa01
-}
-
 data "nsxt_policy_vm" "vm6" {
   display_name = var.vcfops_cp
 }
@@ -63,15 +59,6 @@ resource "nsxt_policy_vm_tags" "vm4_tags" {
   tag {
     scope = "vcf_fm"
     tag   = "ops_net"
-  }
-}
-
-resource "nsxt_policy_vm_tags" "vm5_tags" {
-  instance_id = data.nsxt_policy_vm.vm5.id
-
-  tag {
-    scope = "vcf_fm"
-    tag   = "vcfa"
   }
 }
 
@@ -186,9 +173,9 @@ resource "nsxt_policy_group" "vcf_a" {
   criteria {
     condition {
       member_type = "VirtualMachine"
-      key         = "Tag"
-      operator    = "EQUALS"
-      value       = "vcf_fm|vcfa"
+      key         = "Name"
+      operator    = "STARTSWITH"
+      value       = var.vcfa01
     }
   }
 }
@@ -231,6 +218,16 @@ resource "nsxt_policy_group" "vcf_fm" {
   conjunction {
     operator = "OR"
   }
+  
+  criteria {
+    path_expression {
+      member_paths = [nsxt_policy_group.vcf_a.path]
+    }
+  }
+  
+  conjunction {
+    operator = "OR"
+  }
 
   criteria {
     condition {
@@ -241,19 +238,6 @@ resource "nsxt_policy_group" "vcf_fm" {
     }
   }
 }
-
-#resource "nsxt_policy_group" "vcf01_mgmt" {
-#  nsx_id       = "VCF01_MGMT"
-#  display_name = "VCF01_MGMT"
-#  criteria {
-#    condition {
-#      member_type = "VirtualMachine"
-#      key         = "Tag"
-#      operator    = "EQUALS"
-#      value       = "vcf01_m|"
-#    }
-#  }
-#}
 
 resource "nsxt_policy_group" "vcf_f" {
   nsx_id       = "VCF_FLEET"
