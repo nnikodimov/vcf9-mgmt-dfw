@@ -209,90 +209,90 @@ resource "nsxt_policy_security_policy" "w01_avi_policy" {
   }
 }
 
-#resource "nsxt_policy_security_policy" "w01_ssp_policy" {
-#  display_name = "Workload Domain 01 SSP Policy"
-#  description  = "Workload Domain 01 SSP Policy"
-#  category     = "Application"
-#  locked       = false
-#  stateful     = true
-#  tcp_strict   = true
-#  scope              = [nsxt_policy_group.w01_sspi.path,nsxt_policy_group.w01_ssp.path]
-#  sequence_number = 12
-#
-#  rule {
-#    display_name       = "SSPI and SSPs to vCenter"
-#    source_groups      = [nsxt_policy_group.w01_sspi.path,nsxt_policy_group.w01_ssp.path]
-#    destination_groups = [nsxt_policy_group.w01_vc.path]
-#    services           = [data.nsxt_policy_service.https.path]
-#    action             = "ALLOW"
-#    logged             = false
-#  }
-#
-#  rule {
-#    display_name       = "SSP to NSX Manager"
-#    source_groups      = [nsxt_policy_group.w01_ssp.path]
-#    destination_groups = [nsxt_policy_group.w01_nsx.path]
-#    services           = [data.nsxt_policy_service.https.path]
-#    action             = "ALLOW"
-#    logged             = false
-#  }
-#
-#  rule {
-#    display_name       = "SSPI to SSP"
-#    source_groups      = [nsxt_policy_group.w01_sspi.path]
-#    destination_groups = [nsxt_policy_group.w01_ssp.path]
-#    services           = [nsxt_policy_service.tcp_6443.path,data.nsxt_policy_service.https.path]
-#    action             = "ALLOW"
-#    logged             = false
-#  }
-#
-#  rule {
-#    display_name       = "SSP to SSPI Registry"
-#    source_groups      = [nsxt_policy_group.w01_ssp.path]
-#    destination_groups = [nsxt_policy_group.w01_sspi.path]
-#    services           = [data.nsxt_policy_service.https.path]
-#    action             = "ALLOW"
-#    logged             = false
-#  }
-#
-#  rule {
-#    display_name       = "SSP Ingestion"
-#    source_groups      = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
-#    destination_groups = [nsxt_policy_group.w01_sspm.path]
-#    services           = [data.nsxt_policy_service.https.path,nsxt_policy_service.tcp_9092.path]
-#    action             = "ALLOW"
-#    logged             = false
-#  }
-#
-#  rule {
-#    display_name       = "SSP Feeds"
-#    source_groups      = [nsxt_policy_group.w01_ssp.path]
-#    services           = [data.nsxt_policy_service.https.path]
-#    action             = "ALLOW"
-#    logged             = false
-#  }
-#
-#  rule {
-#    display_name       = "SSP to SIEM Server"
-#    source_groups      = [nsxt_policy_group.w01_ssp.path]
-#    destination_groups = [nsxt_policy_group.siem_svc.path]
-#    services           = [data.nsxt_policy_service.https.path]
-#    action             = "ALLOW"
-#    logged             = false
-#  }
-#
-#  rule {
-#    display_name       = "SSP Internal"
-#    source_groups      = [nsxt_policy_group.w01_ssp.path]
-#    destination_groups = [nsxt_policy_group.w01_ssp.path]
-#    action             = "ALLOW"
-#    logged             = false
-#  }
-#
-#  rule {
-#    display_name       = "Workload Domain 01 SSP Lock Down"
-#    action             = "DROP"
-#    logged             = true
-#    log_label          = "w01_ssp"
-#  }
-#}
+resource "nsxt_policy_security_policy" "w01_ssp_policy" {
+  display_name = "Workload Domain 01 SSP Policy"
+  description  = "Workload Domain 01 SSP Policy"
+  category     = "Application"
+  locked       = false
+  stateful     = true
+  tcp_strict   = true
+  scope              = [nsxt_policy_group.w01_sspi.path,nsxt_policy_group.w01_ssp.path]
+  sequence_number = 12
+
+  rule {
+    display_name       = "SSPI and SSPs to vCenter"
+    source_groups      = [nsxt_policy_group.w01_sspi.path,nsxt_policy_group.w01_ssp.path]
+    destination_groups = [nsxt_policy_group.w01_vc.path]
+    services           = [data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "SSP to NSX Manager"
+    source_groups      = [nsxt_policy_group.w01_ssp.path]
+    destination_groups = [nsxt_policy_group.w01_nsx.path]
+    services           = [data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "SSPI to SSP"
+    source_groups      = [nsxt_policy_group.w01_sspi.path]
+    destination_groups = [nsxt_policy_group.w01_ssp.path]
+    services           = [nsxt_policy_service.tcp_6443.path,data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "SSP to SSPI Registry"
+    source_groups      = [nsxt_policy_group.w01_ssp.path]
+    destination_groups = [nsxt_policy_group.w01_sspi.path]
+    services           = [data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "SSP Ingestion"
+    source_groups      = [nsxt_policy_group.w01_nsx.path,nsxt_policy_group.w01_hosts.path,nsxt_policy_group.w01_edges.path]
+    destination_groups = [nsxt_policy_group.w01_sspm.path]
+    services           = [data.nsxt_policy_service.https.path,nsxt_policy_service.tcp_9092.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "SSP Feeds"
+    source_groups      = [nsxt_policy_group.w01_ssp.path]
+    services           = [data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "SSP to SIEM Server"
+    source_groups      = [nsxt_policy_group.w01_ssp.path]
+    destination_groups = [nsxt_policy_group.siem_svc.path]
+    services           = [data.nsxt_policy_service.https.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "SSP Internal"
+    source_groups      = [nsxt_policy_group.w01_ssp.path]
+    destination_groups = [nsxt_policy_group.w01_ssp.path]
+    action             = "ALLOW"
+    logged             = false
+  }
+
+  rule {
+    display_name       = "Workload Domain 01 SSP Lock Down"
+    action             = "DROP"
+    logged             = true
+    log_label          = "w01_ssp"
+  }
+}

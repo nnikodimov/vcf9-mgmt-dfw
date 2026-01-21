@@ -95,9 +95,9 @@ resource "nsxt_policy_group" "m01_vc" {
   criteria {
     condition {
       member_type = "VirtualMachine"
-      key         = "Tag"
-      operator    = "EQUALS"
-      value       = "m01|vc01"
+      key         = "Name"
+      operator    = "STARTSWITH"
+      value       = var.m01_vcenter
     }
   }
 }
@@ -249,30 +249,6 @@ resource "nsxt_policy_group" "m01_sspm" {
   }
 }
 
-#resource "nsxt_policy_group" "vcf01_m01" {
-#  nsx_id       = "VCF01_M01"
-#  display_name = "VCF01_M01"
-#
-#    criteria {
-#    condition {
-#      member_type = "VirtualMachine"
-#      key         = "Tag"
-#      operator    = "EQUALS"
-#      value       = "m01|"
-#    }
-#  }
-#
-#  conjunction {
-#    operator = "OR"
-#  }
-#
-#  criteria {
-#    path_expression {
-#      member_paths = [nsxt_policy_group.m01_nsx.path,nsxt_policy_group.m01_hosts.path,nsxt_policy_group.m01_edges.path,nsxt_policy_group.m01_ssp.path,nsxt_policy_group.m01_sspm.path]
-#    }
-#  }
-#}
-
 resource "nsxt_policy_group" "vcf01_m01" {
   nsx_id       = "VCF01_M01"
   display_name = "VCF01_M01"
@@ -311,7 +287,7 @@ resource "nsxt_policy_group" "vcf01_m01" {
 
   criteria {
     path_expression {
-      member_paths = [nsxt_policy_group.m01_ssp.path]
+      member_paths = [nsxt_policy_group.m01_vc.path,nsxt_policy_group.m01_ssp.path]
     }
   }
 }

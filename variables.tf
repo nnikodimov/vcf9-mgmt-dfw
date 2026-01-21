@@ -32,10 +32,8 @@ variable "m01_avi_controller_c" {}
 variable "m01_edges" {}
 variable "m01_hosts" {}
 variable "m01_sspi_vm" {}
-variable "m01_sspm" {} 
-variable "m01_ssp_dvpg" {}
+variable "m01_sspm" {}
 
-variable "w01_ssp_dvpg" {} 
 variable "w01_vcenter" {}
 variable "w01_nsx_manager_a" {}
 variable "w01_nsx_manager_b" {}
